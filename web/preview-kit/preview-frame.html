@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlatformS preview</title>
+<meta name="claude:search" content="Preview of the PlatformS property app for Vietnam, as a website or as a phone app in a device frame. Owners and agents manage properties, listings, tours and offers; people explore listings, book tours, make offers, chat and post asks. Navy and blue interface.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;background:#e9edf2;color:#18202B;display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;align-items:center;gap:14px;height:52px;padding:0 16px;background:#fff;border-bottom:1px solid #e4e8ec;flex:none}
+.bar b{font-size:15px}
+.seg{display:flex;background:#f1f3f6;border-radius:10px;padding:3px}
+.seg a{height:32px;padding:0 16px;border-radius:8px;display:flex;align-items:center;font-weight:600;font-size:13px;color:#66707D;text-decoration:none}
+.seg a[aria-current=true]{background:#fff;color:#18202B;box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.note{margin-left:auto;font-size:12px;color:#66707D}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+iframe{border:0;background:#fff;display:block}
+.web iframe{width:100%;height:100%}
+.phone{position:relative;border-radius:54px;padding:14px;background:#111;box-shadow:0 24px 60px rgba(16,24,40,.28),inset 0 0 0 2px #333;transform-origin:center}
+.phone::before{content:"";position:absolute;top:24px;left:50%;transform:translateX(-50%);width:110px;height:30px;border-radius:16px;background:#111;z-index:2}
+.phone .scr{width:390px;height:844px;border-radius:42px;overflow:hidden;background:#fff;padding-top:44px;position:relative}
+.phone .scr::after{content:"";position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:130px;height:5px;border-radius:3px;background:#18202B;opacity:.85;z-index:2;pointer-events:none}
+.phone iframe{width:390px;height:800px}
+.web .phone{border-radius:0;padding:0;background:none;box-shadow:none;width:100%;height:100%;transform:none!important}
+.web .phone::before,.web .scr::after{display:none}
+.web .scr{width:100%;height:100%;border-radius:0;padding:0}
+.web iframe{width:100%;height:100%}
+</style>
+</head>
+<body>
+<div class="bar"><b>PlatformS</b><nav class="seg"><a href="#web" id="tw">Web</a><a href="#app" id="ta">Mobile</a></nav><span class="note">Preview · sample data, resets on reload</span></div>
+<div class="stage" id="st"><div class="phone" id="ph"><div class="scr"><iframe id="fr" src="app.html" title="PlatformS app"></iframe></div></div></div>
+<script>
+{
+  const st = document.getElementById('st'), ph = document.getElementById('ph');
+  const fit = () => { if (st.classList.contains('web')) return; const s = Math.min(1, (st.clientHeight - 32) / 872, (st.clientWidth - 32) / 418); ph.style.transform = `scale(${s})`; };
+  const show = () => {
+    const web = location.hash !== '#app';
+    st.classList.toggle('web', web);
+    document.getElementById('tw').setAttribute('aria-current', web);
+    document.getElementById('ta').setAttribute('aria-current', !web);
+    ph.style.transform = ''; fit();
+  };
+  addEventListener('hashchange', show); addEventListener('resize', fit); show();
+}
+</script>
+</body>
+</html>
